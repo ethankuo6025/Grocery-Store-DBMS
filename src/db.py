@@ -86,7 +86,8 @@ def create_database():
         print(f"Error creating database {DB_NAME}: {e}")
         return False
     finally:
-        conn.close()
+        if conn:
+            conn.close()
 
 if __name__ == "__main__":
     create_database()
